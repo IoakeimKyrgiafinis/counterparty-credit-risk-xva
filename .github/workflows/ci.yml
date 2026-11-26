@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake ninja-build g++ libeigen3-dev libgtest-dev pybind11-dev python3-dev
+
+      - name: Configure
+        # CCR_NATIVE=OFF: -march=native would tie the binaries to the runner's CPU.
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCCR_NATIVE=OFF -DPython_EXECUTABLE=$(which python3)
+
+      - name: Build
+        run: cmake --build build
+
+      - name: C++ tests
+        run: ./build/ccr_tests .
+
+      - name: Python tests
+        run: python3 -m unittest discover -s python/tests -v

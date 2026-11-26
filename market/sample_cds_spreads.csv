@@ -1,0 +1,32 @@
+# SYNTHETIC sample CDS par spreads (not real market data), basis points.
+# counterparty: BBB-like, upward sloping 80 -> 180 bp; own: A-like, 50 -> 100 bp;
+# FUND_B: BBB- like 120 -> 260 bp; CORP_C: BB like 200 -> 380 bp. Recovery 40% is assumed by the consumers.
+name,tenor_years,par_spread_bp
+counterparty,0.5,80
+counterparty,1,92
+counterparty,2,110
+counterparty,3,128
+counterparty,5,150
+counterparty,7,167
+counterparty,10,180
+own,0.5,50
+own,1,55
+own,2,62
+own,3,70
+own,5,82
+own,7,92
+own,10,100
+FUND_B,0.5,120
+FUND_B,1,138
+FUND_B,2,165
+FUND_B,3,190
+FUND_B,5,222
+FUND_B,7,245
+FUND_B,10,260
+CORP_C,0.5,200
+CORP_C,1,225
+CORP_C,2,262
+CORP_C,3,296
+CORP_C,5,335
+CORP_C,7,362
+CORP_C,10,380

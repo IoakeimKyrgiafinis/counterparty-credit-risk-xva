@@ -1,0 +1,9 @@
+# SYNTHETIC grid imitating the DTCC-derived layout: optional count column, missing cells empty or NA.
+expiry_years,tenor_years,normal_vol_bp,count,extra_note
+1,1,118.5,12,a
+1,2,,0,b
+1,5,NA,0,c
+2,1,110.25,7,d
+2,2,104,3
+5,10,
+10,10,76.5,41,e
